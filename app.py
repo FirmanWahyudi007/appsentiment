@@ -5,6 +5,9 @@ from sklearn.pipeline import Pipeline
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.svm import SVC
 from word_tokenize_wrapper_function import CustomTokenizer
+import __main__
+__main__.CustomTokenizer = CustomTokenizer
+
 preprocess = Preprocess()
 
 app = Flask(__name__)
@@ -33,7 +36,9 @@ def predict():
 
     if prediction == 1:
         klasifikasi = 'Positif'
-    elif prediction == 0:
+    elif prediction == -1:
         klasifikasi = 'Negatif'
+    else:
+        klasifikasi = 'Netral'
 
     return render_template("index.html", case_folding=case_folding, cleansing=cleansing, normalization=normalization, filtering=filtering, stemming=stemming, tokenize=tokenize,  prediction_text=klasifikasi)
